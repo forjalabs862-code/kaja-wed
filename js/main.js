@@ -115,4 +115,45 @@
     { threshold: 0.12 }
   );
   document.querySelectorAll(".reveal").forEach((el) => revealObs.observe(el));
+
+  // Inclinación 3D interactiva del teléfono Kaja en el Hero
+  const phone = document.getElementById("heroPhone3d");
+  if (phone && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    window.addEventListener(
+      "pointermove",
+      (e) => {
+        if (window.innerWidth < 860) return;
+        const rx = ((e.clientY / window.innerHeight) - 0.5) * -14;
+        const ry = ((e.clientX / window.innerWidth) - 0.5) * 18;
+        phone.style.transform = `rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+      },
+      { passive: true }
+    );
+  }
+
+  // Contadores animados en la banda naranja de métricas
+  const counters = document.querySelectorAll("[data-count-to]");
+  const countObs = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (!entry.isIntersecting) return;
+        const el = entry.target;
+        const target = Number(el.getAttribute("data-count-to") || 0);
+        const prefix = el.getAttribute("data-prefix") || "";
+        const suffix = el.getAttribute("data-suffix") || "";
+        const start = performance.now();
+        const dur = 1100;
+        const tick = (now) => {
+          const p = Math.min((now - start) / dur, 1);
+          const eased = 1 - Math.pow(1 - p, 3);
+          el.textContent = `${prefix}${Math.round(target * eased)}${suffix}`;
+          if (p < 1) requestAnimationFrame(tick);
+        };
+        requestAnimationFrame(tick);
+        countObs.unobserve(el);
+      });
+    },
+    { threshold: 0.4 }
+  );
+  counters.forEach((el) => countObs.observe(el));
 })();

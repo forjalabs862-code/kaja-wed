@@ -129,7 +129,13 @@
           <div>
             <span class="section-kicker">POS Offline · Inventario · NFC + Google Wallet</span>
             <h1 class="hero-title">
-              Cobra en segundos, controla tu stock y <span>haz que tus clientes vuelvan.</span>
+              Cobra en segundos, controla tu stock y
+              <span class="hero-underline">
+                haz que vuelvan.
+                <svg viewBox="0 0 260 14" fill="none" aria-hidden="true">
+                  <path d="M4 10C68 3 185 2 256 9" stroke="#F97316" stroke-width="4" stroke-linecap="round" />
+                </svg>
+              </span>
             </h1>
             <p class="hero-lead">
               Kaja reúne punto de venta, catálogo web por WhatsApp, mesas QR, control de personal y tarjetas de puntos en Google Wallet en una sola app diseñada para funcionar incluso sin internet.
@@ -149,18 +155,72 @@
             </div>
           </div>
 
-          <div class="hero-media">
-            <img
-              src="./assets/hero-kaja-showcase.jpg"
-              alt="Sistema POS Kaja en tablet, panel móvil en celular y tarjeta NFC de fidelidad"
-              width="1280"
-              height="800"
-              fetchpriority="high"
-            />
-            <button type="button" class="hero-play-btn" data-open-video aria-label="Reproducir video explicativo de Kaja">
+          <div class="hero-stage">
+            <div class="float-chip float-chip--1" aria-hidden="true">
+              <span class="float-chip__dot" style="background:#6AE6C5;"></span>
+              <span>+S/ 189.00 · Yape ✓</span>
+            </div>
+            <div class="float-chip float-chip--2" aria-hidden="true">
+              <span class="float-chip__dot" style="background:#EA580C;"></span>
+              <span>NFC · +15 pts Wallet</span>
+            </div>
+            <div class="float-chip float-chip--3" aria-hidden="true">
+              <span class="float-chip__dot" style="background:#6AE6C5;"></span>
+              <span>Offline listo</span>
+            </div>
+
+            <div id="heroPhone3d" class="phone-3d" aria-label="Vista previa interactiva de la app móvil Kaja">
+              <div class="phone-3d__screen">
+                <div class="phone-3d__notch"></div>
+                <div class="phone-3d__top">
+                  <span style="color:#F97316;">Kaja</span>
+                  <span style="color:#94A3B8;font-size:.66rem;">Mi Negocio</span>
+                </div>
+                <div class="phone-3d__hero">
+                  <small>Ventas de hoy</small>
+                  <strong>S/ 2,480.00</strong>
+                  <small style="color:#FEF3C7;">+24% vs ayer · 38 ventas</small>
+                </div>
+                <div class="phone-3d__kpis">
+                  <div class="phone-3d__kpi">Pedidos<b>4 activos</b></div>
+                  <div class="phone-3d__kpi">Club NFC<b>126 VIP</b></div>
+                </div>
+                <div class="phone-3d__nav">
+                  <span>Inicio</span>
+                  <span>Pedidos</span>
+                  <span class="phone-3d__nav-pos">POS</span>
+                  <span>Stock</span>
+                  <span>Más</span>
+                </div>
+              </div>
+            </div>
+
+            <button type="button" class="hero-play-inline" data-open-video aria-label="Reproducir video explicativo de Kaja">
               <span class="hero-play-dot" aria-hidden="true">▶</span>
-              <span>Ver cómo funciona Kaja</span>
+              <span>Ver video demo con voz (2 min)</span>
             </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Banda naranja de métricas en vivo (inspirada en referencia) -->
+      <section class="metrics-band" aria-label="Métricas clave de Kaja">
+        <div class="container metrics-grid">
+          <div class="metric-item">
+            <strong data-count-to="15" data-prefix="< " data-suffix=" ms">&lt; 15 ms</strong>
+            <span>Apertura instantánea offline</span>
+          </div>
+          <div class="metric-item">
+            <strong data-count-to="7" data-suffix="+">7+</strong>
+            <span>Módulos conectados en una app</span>
+          </div>
+          <div class="metric-item">
+            <strong data-count-to="100" data-suffix="%">100%</strong>
+            <span>Compatible NFC + Google Wallet</span>
+          </div>
+          <div class="metric-item">
+            <strong data-count-to="24" data-suffix="/7">24/7</strong>
+            <span>Control multi-sucursal desde tu celular</span>
           </div>
         </div>
       </section>
@@ -361,7 +421,7 @@
     </div>
 
     <script src="./js/config.js"></script>
-    <script src="./js/particles.js" defer></script>
+    <script type="module" src="./js/scene3d.js"></script>
     <script src="./js/main.js" defer></script>
   </body>
 </html>
