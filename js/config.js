@@ -1,0 +1,72 @@
+/**
+ * Configuración editable de la landing comercial de Kaja.
+ * Cambia aquí precios, número de WhatsApp, correo o dominio en 10 segundos.
+ */
+window.KAJA_SITE_CONFIG = {
+  brandName: "Kaja",
+  appLoginUrl: "https://kaja-sand.vercel.app/index.html",
+  appRegisterUrl: "https://kaja-sand.vercel.app/registro.html",
+  demoCatalogUrl: "https://kaja-sand.vercel.app/catalogo.html?slug=tienda-prueba",
+  demoCardUrl: "https://kaja-sand.vercel.app/tarjeta.html?slug=tienda-prueba",
+  whatsappNumber: "51917782726",
+  whatsappMessage: "Hola, quiero probar Kaja para mi negocio y conocer los planes.",
+  contactEmail: "hola@kaja.pe",
+  videoUrl: "./assets/kaja-demo.mp4",
+  currency: "S/",
+  plans: [
+    {
+      id: "emprendedor",
+      name: "Emprendedor",
+      badge: "Para empezar",
+      price: "0",
+      period: "/ mes (demo gratis)",
+      description: "Ideal para probar el punto de venta, inventario y catálogo web en tu negocio.",
+      featured: false,
+      ctaLabel: "Crear cuenta gratis",
+      ctaType: "register",
+      features: [
+        "POS rápido con escáner de cámara",
+        "Inventario y control de stock en vivo",
+        "Catálogo Web con pedidos a WhatsApp",
+        "Modo sin internet (offline) con sincronización",
+        "1 sucursal · 1 usuario administrador",
+      ],
+    },
+    {
+      id: "negocio",
+      name: "Negocio Pro",
+      badge: "Más elegido",
+      price: "49",
+      period: "/ mes (precio referencial)",
+      description: "Todo el ecosistema Kaja para vender más, controlar tu equipo y fidelizar clientes.",
+      featured: true,
+      ctaLabel: "Empezar prueba gratis",
+      ctaType: "register",
+      features: [
+        "Todo lo del plan Emprendedor",
+        "Mesas con QR anti-fraude y Menú / Recetas",
+        "Fidelidad, tarjetas NFC y pase en Google Wallet",
+        "Control de personal con QR dinámico y permisos",
+        "Boletas, facturas y verificación Yape / Plin",
+      ],
+    },
+    {
+      id: "multisucursal",
+      name: "Multi-Sucursal",
+      badge: "Cadenas y equipos",
+      price: "99",
+      period: "/ mes (precio referencial)",
+      description: "Centraliza reportes, stock y asistencia de todas tus tiendas desde tu celular.",
+      featured: false,
+      ctaLabel: "Hablar por WhatsApp",
+      ctaType: "whatsapp",
+      features: [
+        "Sucursales y usuarios ilimitados",
+        "Reportes y stock filtrados por sucursal",
+        "Kit físico de placas y tarjetas NFC personalizadas",
+        "Notificaciones GPS por cercanía en Google Wallet",
+        "Soporte prioritario y acompañamiento",
+      ],
+    },
+  ],
+};

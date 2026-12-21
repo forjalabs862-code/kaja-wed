@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0F172A" />
+    <title>Kaja — Sistema POS, Inventario, Mesas QR y Fidelidad NFC con Google Wallet</title>
+    <meta
+      name="description"
+      content="Vende más rápido con Kaja: punto de venta (POS) que funciona sin internet, inventario multi-sucursal, catálogo web por WhatsApp, mesas QR anti-fraude, control de personal y tarjetas de fidelidad NFC en Google Wallet."
+    />
+    <meta
+      name="keywords"
+      content="sistema POS Peru, punto de venta gratis, control de inventario, catalogo web WhatsApp, mesas QR restaurante, tarjetas NFC fidelidad, Google Wallet negocios, software para bodegas y restaurantes"
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://forjalabs862-code.github.io/kaja-web/" />
+
+    <!-- Open Graph / WhatsApp / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_PE" />
+    <meta property="og:site_name" content="Kaja" />
+    <meta property="og:title" content="Kaja — Tu negocio en piloto automático desde el celular o PC" />
+    <meta
+      property="og:description"
+      content="POS ultrarrápido offline, inventario multi-sucursal, catálogo WhatsApp, mesas QR y club de puntos con tarjetas NFC + Google Wallet."
+    />
+    <meta property="og:url" content="https://forjalabs862-code.github.io/kaja-web/" />
+    <meta property="og:image" content="https://forjalabs862-code.github.io/kaja-web/assets/hero-kaja-showcase.jpg" />
+
+    <!-- Twitter / X -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Kaja — Sistema POS, Inventario y Fidelidad NFC con Google Wallet" />
+    <meta name="twitter:description" content="Punto de venta offline, mesas QR, control de personal y tarjetas de puntos en Google Wallet." />
+    <meta name="twitter:image" content="https://forjalabs862-code.github.io/kaja-web/assets/hero-kaja-showcase.jpg" />
+
+    <link rel="icon" type="image/svg+xml" href="./assets/kaja-icon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="stylesheet" href="./css/animations.css" />
+
+    <!-- Schema.org JSON-LD (SEO + AI Search / GEO) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "SoftwareApplication",
+            "name": "Kaja",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web, Android, iOS",
+            "inLanguage": "es-PE",
+            "description": "Sistema POS ligero multi-rubro con inventario multi-sucursal, modo sin internet, catálogo web conectado a WhatsApp, mesas QR anti-fraude, control de personal y fidelidad NFC con Google Wallet.",
+            "offers": {
+              "@type": "Offer",
+              "price": "0",
+              "priceCurrency": "PEN"
+            }
+          },
+          {
+            "@type": "FAQPage",
+            "mainEntity": [
+              {
+                "@type": "Question",
+                "name": "¿Kaja funciona si se va el internet en mi local?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Kaja cuenta con modo offline real: puedes seguir vendiendo en el POS aunque se corte el Wi-Fi y, apenas regresa la señal, sincroniza todas las ventas automáticamente con la nube."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Cómo funcionan las tarjetas NFC y Google Wallet para clientes fieles?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Tus clientes tocan tu placa NFC o escanean un QR en caja, reciben su tarjeta digital de puntos y la guardan en su Google Wallet. Cada compra suma puntos y pueden recibir avisos automáticos cuando pasan cerca de tu local."
+                }
+              },
+              {
+                "@type": "Question",
+                "name": "¿Sirve para celulares de gama baja y computadoras?",
+                "acceptedAnswer": {
+                  "@type": "Answer",
+                  "text": "Sí. Kaja está diseñado para correr fluido en cualquier celular Android, tablet o laptop sin instalar programas pesados ni servidores costosos."
+                }
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container nav-inner">
+        <a href="#" class="brand" aria-label="Inicio Kaja">
+          <img src="./assets/kaja-icon.svg" alt="Logo de Kaja" width="34" height="34" />
+          <span>Kaja</span>
+        </a>
+
+        <nav class="nav-links" aria-label="Navegación principal">
+          <a href="#funciones">Funciones</a>
+          <a href="#fidelidad">NFC y Wallet</a>
+          <a href="#rubros">Rubros</a>
+          <a href="#planes">Planes</a>
+          <a href="#faq">Preguntas</a>
+        </nav>
+
+        <div class="nav-actions">
+          <a data-link="login" href="https://kaja-sand.vercel.app/index.html" class="btn btn--ghost">Iniciar sesión</a>
+          <a data-link="register" href="https://kaja-sand.vercel.app/registro.html" class="btn btn--primary">Probar gratis</a>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero con partículas ligeras y video demo -->
+      <section class="hero">
+        <div class="hero-glow hero-glow--orange" aria-hidden="true"></div>
+        <div class="hero-glow hero-glow--aqua" aria-hidden="true"></div>
+        <canvas id="heroParticles" class="hero-canvas" aria-hidden="true"></canvas>
+
+        <div class="container hero-grid">
+          <div>
+            <span class="section-kicker">POS Offline · Inventario · NFC + Google Wallet</span>
+            <h1 class="hero-title">
+              Cobra en segundos, controla tu stock y <span>haz que tus clientes vuelvan.</span>
+            </h1>
+            <p class="hero-lead">
+              Kaja reúne punto de venta, catálogo web por WhatsApp, mesas QR, control de personal y tarjetas de puntos en Google Wallet en una sola app diseñada para funcionar incluso sin internet.
+            </p>
+            <div class="hero-ctas">
+              <a data-link="register" href="https://kaja-sand.vercel.app/registro.html" class="btn btn--primary btn--lg">
+                Crear mi cuenta gratis
+              </a>
+              <button type="button" class="btn btn--ghost btn--lg" data-open-video>
+                Ver video demo (2 min)
+              </button>
+            </div>
+            <div class="hero-proof">
+              <span><i></i>Sin tarjeta de crédito</span>
+              <span><i></i>Funciona sin internet</span>
+              <span><i></i>Android, iOS y PC</span>
+            </div>
+          </div>
+
+          <div class="hero-media">
+            <img
+              src="./assets/hero-kaja-showcase.jpg"
+              alt="Sistema POS Kaja en tablet, panel móvil en celular y tarjeta NFC de fidelidad"
+              width="1280"
+              height="800"
+              fetchpriority="high"
+            />
+            <button type="button" class="hero-play-btn" data-open-video aria-label="Reproducir video explicativo de Kaja">
+              <span class="hero-play-dot" aria-hidden="true">▶</span>
+              <span>Ver cómo funciona Kaja</span>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Bento de Funcionalidades -->
+      <section id="funciones" class="section section--alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Todo en un solo lugar</span>
+            <h2 class="section-title">Deja atrás los cuadernos, Excel y sistemas lentos</h2>
+            <p class="section-sub">Cada módulo está pensado para que un vendedor aprenda a usarlo en 5 minutos desde su celular o PC.</p>
+          </div>
+
+          <div class="bento-grid">
+            <article class="bento-card bento-card--accent reveal">
+              <div class="bento-icon" aria-hidden="true">⚡</div>
+              <h3>POS ultrarrápido y Offline</h3>
+              <p>Escanea códigos de barras con la cámara, acepta efectivo, Yape, Plin o tarjeta y sigue cobrando aunque se corte el internet.</p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon bento-icon--aqua" aria-hidden="true">📦</div>
+              <h3>Inventario multi-sucursal</h3>
+              <p>Controla tallas, colores, metros, vencimientos o recetas con alertas de stock bajo y filtros en vivo por cada tienda.</p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon" aria-hidden="true">🛍️</div>
+              <h3>Catálogo Web + WhatsApp</h3>
+              <p>Publica tus productos con un enlace propio y recibe pedidos organizados en tu Gestor con mapa de delivery incluido.</p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon bento-icon--aqua" aria-hidden="true">🍽️</div>
+              <h3>Mesas con QR anti-fraude</h3>
+              <p>Cada mesa tiene su QR único con validación de cercanía GPS para que tus clientes pidan desde la mesa sin pedidos falsos.</p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon" aria-hidden="true">🛡️</div>
+              <h3>Personal y Asistencia QR</h3>
+              <p>Registra entradas y salidas con QR dinámico de 30 segundos y define permisos exactos para que cada empleado vea solo lo que le toca.</p>
+            </article>
+
+            <article class="bento-card reveal">
+              <div class="bento-icon bento-icon--aqua" aria-hidden="true">📊</div>
+              <h3>Reportes y Cierre en vivo</h3>
+              <p>Mira tus ventas del día, ticket promedio, productos estrella y rendimiento por sucursal desde cualquier lugar.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Diferenciador estrella: NFC + Google Wallet -->
+      <section id="fidelidad" class="section">
+        <div class="container split-grid">
+          <div class="split-img reveal">
+            <img
+              src="./assets/feature-nfc-wallet.jpg"
+              alt="Cliente tocando placa NFC con su celular para guardar su tarjeta de puntos Kaja en Google Wallet"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="reveal">
+            <span class="section-kicker">Exclusivo en Kaja</span>
+            <h2 class="section-title">Tarjetas NFC y Fidelidad directo en Google Wallet</h2>
+            <p class="section-sub" style="text-align:left;">
+              Convierte compradores ocasionales en clientes frecuentes sin pedirles que descarguen ninguna app extra.
+            </p>
+            <ul class="check-list">
+              <li>Personaliza el logo, colores y puntos por compra de tu propio club VIP.</li>
+              <li>Compatible con tarjetas físicas NFC personalizadas y lectores NFC USB o celular.</li>
+              <li>Tu cliente guarda su tarjeta en <strong>Google Wallet</strong> y recibe avisos GPS cuando pasa cerca de tu local.</li>
+              <li>Crea promociones y canjes aplicables en 1 toque desde el POS.</li>
+            </ul>
+            <div class="hero-ctas" style="margin-top:0;">
+              <a data-link="register" href="https://kaja-sand.vercel.app/registro.html" class="btn btn--primary">Activar mi club de puntos</a>
+              <a data-link="demo-card" href="https://kaja-sand.vercel.app/tarjeta.html?slug=tienda-prueba" target="_blank" rel="noopener" class="btn btn--ghost">
+                Ver tarjeta demo en vivo
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Rubros -->
+      <section id="rubros" class="section section--alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Se adapta a tu negocio</span>
+            <h2 class="section-title">Un sistema que habla el idioma de tu rubro</h2>
+            <p class="section-sub">Activa solo los módulos que necesitas o combina varios rubros desde Configuraciones en cualquier momento.</p>
+          </div>
+
+          <div class="industry-tabs" role="tablist" aria-label="Rubros compatibles">
+            <button type="button" class="ind-tab ind-tab--active" data-industry="restaurante">Restaurantes</button>
+            <button type="button" class="ind-tab" data-industry="bodega">Bodegas y Minimarkets</button>
+            <button type="button" class="ind-tab" data-industry="farmacia">Farmacias</button>
+            <button type="button" class="ind-tab" data-industry="moda">Ropa y Calzado</button>
+            <button type="button" class="ind-tab" data-industry="ferreteria">Ferreterías</button>
+          </div>
+
+          <div id="industryPanel" class="industry-panel reveal">
+            <h3>Restaurantes, Cafeterías y Pollerías</h3>
+            <p>Tus clientes escanean el QR de su mesa con validación GPS anti-fraude, el pedido cae directo a cocina/caja, descuenta ingredientes de tus recetas y suma puntos en su Google Wallet.</p>
+            <div class="industry-tags">
+              <span class="industry-tag">Mesas con QR + GPS</span>
+              <span class="industry-tag">Menú y Recetas</span>
+              <span class="industry-tag">Descuento automático de insumos</span>
+              <span class="industry-tag">Pedidos por WhatsApp</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Planes -->
+      <section id="planes" class="section">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Planes transparentes</span>
+            <h2 class="section-title">Empieza gratis y crece a tu ritmo</h2>
+            <p class="section-sub">Sin contratos forzosos ni costos ocultos. Cambia o cancela cuando quieras.</p>
+          </div>
+
+          <div id="pricingGrid" class="pricing-grid"></div>
+        </div>
+      </section>
+
+      <!-- Preguntas frecuentes -->
+      <section id="faq" class="section section--alt">
+        <div class="container">
+          <div class="section-head reveal">
+            <span class="section-kicker">Preguntas frecuentes</span>
+            <h2 class="section-title">Resolvemos tus dudas al instante</h2>
+          </div>
+
+          <div class="faq-list">
+            <details class="faq-item reveal">
+              <summary>¿Qué pasa si se corta el internet mientras atiendo en caja? <span>+</span></summary>
+              <p>Kaja sigue funcionando en modo offline: registras ventas en el POS sin interrupciones y, en cuanto vuelve la señal, todo se sincroniza automáticamente con la nube.</p>
+            </details>
+            <details class="faq-item reveal">
+              <summary>¿Necesito una computadora cara o equipos especiales? <span>+</span></summary>
+              <p>No. Funciona desde cualquier celular Android (incluyendo gama baja), tablet o laptop. Puedes usar la cámara del celular como lector de códigos de barras y conectar lectores NFC USB si lo deseas.</p>
+            </details>
+            <details class="faq-item reveal">
+              <summary>¿Puedo probar el sistema antes de pagar? <span>+</span></summary>
+              <p>Sí. Creas tu cuenta en menos de 1 minuto, configuras tu rubro y empiezas a vender y probar todos los módulos al instante.</p>
+            </details>
+            <details class="faq-item reveal">
+              <summary>¿Cómo protejo mi negocio para que los empleados no borren ventas? <span>+</span></summary>
+              <p>Desde Personal y Asistencia asignas permisos exactos por usuario (por ejemplo: solo vender en POS, ver inventario sin borrar, y bloquear el acceso a reportes o ajustes).</p>
+            </details>
+          </div>
+        </div>
+      </section>
+
+      <!-- CTA Final -->
+      <section class="section">
+        <div class="container">
+          <div class="cta-box reveal">
+            <h2>Lleva tu negocio al siguiente nivel hoy mismo</h2>
+            <p>Configura tu cuenta en 60 segundos y empieza a cobrar, controlar tu inventario y fidelizar clientes desde tu celular.</p>
+            <div class="hero-ctas" style="justify-content:center;margin-top:0;">
+              <a data-link="register" href="https://kaja-sand.vercel.app/registro.html" class="btn btn--dark btn--lg">Crear cuenta gratis</a>
+              <a data-link="login" href="https://kaja-sand.vercel.app/index.html" class="btn btn--aqua btn--lg">Ya tengo cuenta · Iniciar sesión</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="brand" style="font-size:1.15rem;">
+          <img src="./assets/kaja-icon.svg" alt="Kaja" width="26" height="26" />
+          <span>Kaja</span>
+        </div>
+        <p>© 2026 Kaja. POS, Inventario, Mesas QR y Fidelidad NFC para negocios modernos.</p>
+        <div style="display:flex;gap:16px;">
+          <a data-link="login" href="https://kaja-sand.vercel.app/index.html">Iniciar sesión</a>
+          <a data-link="whatsapp" href="#" target="_blank" rel="noopener">WhatsApp</a>
+        </div>
+      </div>
+    </footer>
+
+    <!-- Modal de Video Demo (carga diferida 0 KB hasta que el usuario da Play) -->
+    <div id="videoModal" class="video-modal hidden" role="dialog" aria-modal="true" aria-label="Video demostración de Kaja">
+      <div class="video-modal__card">
+        <div class="video-modal__head">
+          <strong style="font-family:var(--font-display);">Conoce Kaja en 2 minutos</strong>
+          <button id="closeVideoModal" type="button" class="video-modal__close" aria-label="Cerrar video">×</button>
+        </div>
+        <video id="demoVideoPlayer" controls playsinline preload="none" poster="./assets/hero-kaja-showcase.jpg"></video>
+      </div>
+    </div>
+
+    <script src="./js/config.js"></script>
+    <script src="./js/particles.js" defer></script>
+    <script src="./js/main.js" defer></script>
+  </body>
+</html>
