@@ -54,8 +54,11 @@
       if (!info || !previewImg) return;
       document.querySelectorAll("[data-preview]").forEach((b) => b.classList.remove("preview-tab--active"));
       btn.classList.add("preview-tab--active");
+      previewImg.classList.remove("preview-swap");
+      void previewImg.offsetWidth;
       previewImg.src = info.src;
       previewImg.alt = info.alt;
+      previewImg.classList.add("preview-swap");
     });
   });
 
@@ -89,16 +92,23 @@
   };
 
   const indPanel = document.getElementById("industryPanel");
-  document.querySelectorAll("[data-industry]").forEach((btn) => {
+  const indTabs = Array.from(document.querySelectorAll("[data-industry]"));
+  let prevIndIdx = 0;
+  indTabs.forEach((btn, idx) => {
     btn.addEventListener("click", () => {
-      document.querySelectorAll("[data-industry]").forEach((b) => b.classList.remove("ind-tab--active"));
+      const dirClass = idx >= prevIndIdx ? "industry-panel--right" : "industry-panel--left";
+      prevIndIdx = idx;
+      indTabs.forEach((b) => b.classList.remove("ind-tab--active"));
       btn.classList.add("ind-tab--active");
       const info = INDUSTRIES[btn.getAttribute("data-industry")];
       if (!info || !indPanel) return;
+      indPanel.classList.remove("industry-panel--right", "industry-panel--left");
       indPanel.innerHTML = `
         <h3>${info.title}</h3>
         <p>${info.desc}</p>
         <ul class="industry-list">${info.tags.map((t) => `<li>${t}</li>`).join("")}</ul>`;
+      void indPanel.offsetWidth;
+      indPanel.classList.add(dirClass);
     });
   });
 
