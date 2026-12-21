@@ -210,7 +210,7 @@ img { max-width: 100%; display: block; }
   background: linear-gradient(150deg, #1A2B4C 0%, #101B32 100%); border: 1px solid var(--kaja-navy-border);
   display: flex; flex-direction: column; gap: 16px;
 }
-.price-card--featured { background-color: #FFFFFF; color: var(--kaja-navy); border: 2px solid var(--kaja-orange); box-shadow: 0 26px 56px rgba(234, 88, 12, 0.24); }
+.price-card--featured { background: #FFFFFF; color: var(--kaja-navy); border: 2px solid var(--kaja-orange); box-shadow: 0 26px 56px rgba(234, 88, 12, 0.24); }
 .price-tag { font-size: 0.8rem; font-weight: 800; color: var(--kaja-aqua); }
 .price-card--featured .price-tag { color: var(--kaja-orange); }
 .price-amount { font-family: var(--font-display); font-size: 2.55rem; font-weight: 800; font-variant-numeric: tabular-nums; }
