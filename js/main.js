@@ -15,7 +15,8 @@
   document.querySelectorAll("[data-link='demo-catalog']").forEach((el) => { el.href = cfg.demoCatalogUrl || "#"; });
   document.querySelectorAll("[data-link='demo-card']").forEach((el) => { el.href = cfg.demoCardUrl || "#"; });
 
-  // Renderizado dinámico de planes desde config.js
+  // Renderizado dinámico de planes desde config.js (íconos SVG propios, cero emojis)
+  const CHECK_SVG = '<svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 13l4 4L19 7" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" /></svg>';
   const pricingHost = document.getElementById("pricingGrid");
   if (pricingHost && Array.isArray(cfg.plans)) {
     pricingHost.innerHTML = cfg.plans
@@ -24,7 +25,7 @@
         const btnClass = p.featured ? "btn btn--primary btn--lg" : "btn btn--ghost btn--lg";
         return `
           <article class="price-card ${p.featured ? "price-card--featured" : ""} reveal">
-            <span class="price-badge">${p.badge}</span>
+            <span class="price-tag">${p.badge}</span>
             <h3>${p.name}</h3>
             <div>
               <span class="price-amount">${cfg.currency || "S/"} ${p.price}</span>
@@ -32,13 +33,31 @@
             </div>
             <p style="font-size:.9rem;opacity:.82;">${p.description}</p>
             <ul class="price-features">
-              ${p.features.map((f) => `<li>✓ ${f}</li>`).join("")}
+              ${p.features.map((f) => `<li>${CHECK_SVG}<span>${f}</span></li>`).join("")}
             </ul>
             <a href="${href}" target="_blank" rel="noopener" class="${btnClass}">${p.ctaLabel}</a>
           </article>`;
       })
       .join("");
   }
+
+  // Selector de capturas reales de Kaja (POS vs Panel Principal)
+  const previewImg = document.getElementById("appPreviewImg");
+  const PREVIEW_MAP = {
+    pos: { src: "./assets/screen-pos.jpg", alt: "Interfaz real del Punto de Venta Kaja POS" },
+    dashboard: { src: "./assets/screen-dashboard.jpg", alt: "Panel Principal real de Kaja con ventas del día y accesos rápidos" },
+  };
+  document.querySelectorAll("[data-preview]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const key = btn.getAttribute("data-preview");
+      const info = PREVIEW_MAP[key];
+      if (!info || !previewImg) return;
+      document.querySelectorAll("[data-preview]").forEach((b) => b.classList.remove("preview-tab--active"));
+      btn.classList.add("preview-tab--active");
+      previewImg.src = info.src;
+      previewImg.alt = info.alt;
+    });
+  });
 
   // Selector interactivo por rubro
   const INDUSTRIES = {
@@ -79,7 +98,7 @@
       indPanel.innerHTML = `
         <h3>${info.title}</h3>
         <p>${info.desc}</p>
-        <div class="industry-tags">${info.tags.map((t) => `<span class="industry-tag">${t}</span>`).join("")}</div>`;
+        <ul class="industry-list">${info.tags.map((t) => `<li>${t}</li>`).join("")}</ul>`;
     });
   });
 
